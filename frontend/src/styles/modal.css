@@ -1,0 +1,22 @@
+/* Fenêtre à en-tête et pied fixes : seul le contenu défile. */
+html:has(.modal[open]) { overflow: hidden; scrollbar-gutter: stable; }
+dialog.modal { width: min(720px, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); padding: 0; overflow: hidden; }
+.modal[open] { display: flex; flex-direction: column; }
+.modal form { display: flex; flex-direction: column; flex: 1; min-width: 0; min-height: 0; }
+.modal header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .7rem .6rem .7rem 1.4rem; border-bottom: 1px solid var(--line); }
+.admin .modal header h2 { margin: 0; font-size: 1.35rem; overflow-wrap: anywhere; }
+.modal-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 1.3rem 1.4rem; }
+.modal-body h3 { margin: 1.3rem 0 .6rem; }
+.modal-body > .quiet { margin-left: -1.2rem; }
+.modal footer { padding: .9rem 1.4rem; border-top: 1px solid var(--line); }
+.modal-actions, .modal-ask { display: flex; align-items: center; gap: .6rem; }
+.modal-actions .button { margin-left: auto; min-width: 11rem; }
+.modal-ask { flex-wrap: wrap; }
+.modal-ask p { margin: 0; flex: 1 1 15rem; font-weight: 600; }
+.modal .thumbs li { position: relative; }
+.modal .thumbs button { width: 100%; }
+.cover-tag { position: absolute; top: .4rem; left: .4rem; background: var(--deep); color: var(--on-deep); font-size: .75rem; font-weight: 600; padding: .1rem .5rem; border-radius: 99px; }
+.drop { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; aspect-ratio: 4 / 5; padding: .5rem; border: 2px dashed var(--field); border-radius: var(--radius); color: var(--primary); font-weight: 600; font-size: .9rem; line-height: 1.25; cursor: pointer; }
+.drop:hover { background: var(--surface); border-color: var(--primary); }
+.drop b { font-size: 1.8rem; line-height: 1.1; }
+

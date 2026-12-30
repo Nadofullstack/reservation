@@ -1,0 +1,16 @@
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource-variable/figtree';
+@import '@fontsource-variable/fraunces';
+@import '@fontsource-variable/baloo-2';
+@import '@fontsource-variable/dancing-script';
+@import '@fontsource-variable/nunito';
+@import '@fontsource-variable/lora';
+
+/* Styles du site, dans cet ordre (les derniers l'emportent). */
+@import './styles/base.css';      /* couleurs, boutons, champs, structure */
+@import './styles/site.css';      /* accueil, coiffure, réservation, messages */
+@import './styles/splash.css';    /* intro animée du site */
+@import './styles/admin.css';     /* espace admin */
+@import './styles/calendar.css';  /* calendrier de l'admin */
+@import './styles/modal.css';     /* fenêtres (modals) */
+@import './styles/responsive.css'; /* adaptations téléphone / grand écran */

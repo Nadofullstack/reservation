@@ -1,0 +1,40 @@
+/* Intro : le N apparaît (0,4 s), éclate trois fois (0,75 s chacune), puis le voile s'efface. */
+.splash {
+  position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; overflow: hidden;
+  background: var(--bg); transition: background-color .4s;
+  animation: splash-out .55s 2.3s ease-in-out forwards;
+}
+.splash svg { width: clamp(110px, 28vmin, 170px); overflow: visible; }
+.splash-letter { transform-origin: 50px 50px; animation: splash-in .4s cubic-bezier(.2, .7, .2, 1) backwards; }
+/* Le contour, de la même couleur, cache les jointures entre les morceaux. */
+.splash polygon {
+  fill: var(--primary); stroke: var(--primary); stroke-width: .8; stroke-linejoin: round;
+  transform-box: fill-box; transform-origin: center; transition: fill .4s, stroke .4s;
+  animation: splash-burst .75s .4s 2, splash-last .75s 1.9s forwards;
+}
+.splash-ring {
+  fill: none; stroke: var(--accent); stroke-width: 1.5; opacity: 0; transform-origin: 50px 50px;
+  animation: splash-ring .75s .4s 3;
+}
+.splash-spark { fill: var(--accent); opacity: 0; animation: splash-spark .75s .4s 3; }
+
+@keyframes splash-in { from { opacity: 0; transform: scale(.8); } }
+@keyframes splash-burst {
+  0% { transform: none; animation-timing-function: cubic-bezier(.1, .8, .3, 1); }
+  45% { transform: translate(var(--x), var(--y)) rotate(var(--turn)); animation-timing-function: cubic-bezier(.6, 0, .2, 1); }
+  92%, 100% { transform: none; }
+}
+/* Troisième éclat : les morceaux partent plus loin et ne reviennent pas. */
+@keyframes splash-last {
+  from { transform: none; opacity: 1; animation-timing-function: cubic-bezier(.1, .7, .3, 1); }
+  to { transform: translate(calc(var(--x) * 3), calc(var(--y) * 3)) rotate(calc(var(--turn) * 2)); opacity: 0; }
+}
+@keyframes splash-ring {
+  from { transform: scale(.5); opacity: .7; animation-timing-function: cubic-bezier(.1, .7, .3, 1); }
+  to { transform: scale(1.8); opacity: 0; }
+}
+@keyframes splash-spark {
+  from { transform: translateX(20px); opacity: 1; animation-timing-function: cubic-bezier(.1, .7, .3, 1); }
+  to { transform: translateX(98px); opacity: 0; }
+}
+@keyframes splash-out { to { opacity: 0; } }
